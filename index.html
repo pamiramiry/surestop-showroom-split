@@ -16,6 +16,9 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--graphite)}
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
     padding:20px clamp(20px,4vw,56px);border-bottom:1px solid var(--line);
@@ -133,7 +136,7 @@
 <nav>
   <div class="logo">Sure<em>Stop</em></div>
   <div class="nav-links">
-    <a href="#">Repair</a><a href="#">Tinting</a><a href="#">Detailing</a><a href="#">Cars for Sale</a><a href="#">About</a>
+    <a href="#repair">Repair</a><a href="#tinting">Tinting</a><a href="#detailing">Detailing</a><a href="#sales">Cars for Sale</a><a href="#contact">About</a>
   </div>
   <a class="nav-cta" href="#contact">Book now</a>
 </nav>
@@ -180,10 +183,10 @@
       <p>Repair, tint, detail and quality used cars — one trusted team, four services, zero runaround.</p>
     </div>
     <div class="svc-grid">
-      <a class="svc" href="#"><div class="svc-ico">🔧</div><div class="svc-name">Auto Repair</div><div class="svc-desc">Diagnostics, brakes, suspension and full scheduled maintenance for all makes and models.</div><span class="svc-go">Book a service →</span></a>
-      <a class="svc" href="#"><div class="svc-ico">🪟</div><div class="svc-name">Window Tinting</div><div class="svc-desc">Ceramic and carbon films that cut heat and glare — backed by a lifetime warranty.</div><span class="svc-go">Get a quote →</span></a>
-      <a class="svc" href="#"><div class="svc-ico">✨</div><div class="svc-name">Detailing</div><div class="svc-desc">Interior, exterior and full restoration packages that bring back showroom shine.</div><span class="svc-go">See packages →</span></a>
-      <a class="svc" href="#"><div class="svc-ico">🚗</div><div class="svc-name">Car Sales</div><div class="svc-desc">Hand-picked used cars, shop-inspected and certified, ready to drive off the lot.</div><span class="svc-go">Browse cars →</span></a>
+      <a class="svc" id="repair" href="#contact"><div class="svc-ico">🔧</div><div class="svc-name">Auto Repair</div><div class="svc-desc">Diagnostics, brakes, suspension and full scheduled maintenance for all makes and models.</div><span class="svc-go">Book a service →</span></a>
+      <a class="svc" id="tinting" href="#contact"><div class="svc-ico">🪟</div><div class="svc-name">Window Tinting</div><div class="svc-desc">Ceramic and carbon films that cut heat and glare — backed by a lifetime warranty.</div><span class="svc-go">Get a quote →</span></a>
+      <a class="svc" id="detailing" href="#contact"><div class="svc-ico">✨</div><div class="svc-name">Detailing</div><div class="svc-desc">Interior, exterior and full restoration packages that bring back showroom shine.</div><span class="svc-go">See packages →</span></a>
+      <a class="svc" id="sales" href="#contact"><div class="svc-ico">🚗</div><div class="svc-name">Car Sales</div><div class="svc-desc">Hand-picked used cars, shop-inspected and certified, ready to drive off the lot.</div><span class="svc-go">Browse cars →</span></a>
     </div>
   </div>
 </section>
