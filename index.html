@@ -17,8 +17,10 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--graphite)}
 
-  nav{display:flex;align-items:center;justify-content:space-between;
-    padding:20px clamp(20px,4vw,56px);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(20px,4vw,56px);border-bottom:1px solid var(--line);
+    background:rgba(247,247,245,.9);backdrop-filter:blur(10px);transition:box-shadow .3s ease}
+  nav.scrolled{box-shadow:0 6px 22px rgba(0,0,0,.07)}
   .logo{font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:18px;
     text-transform:uppercase;letter-spacing:.02em}
   .logo em{font-style:normal;color:var(--red)}
@@ -240,6 +242,12 @@
     auto=setInterval(()=>go((idx+1)%4),4000);
   }
   start();
+
+  // ---- sticky nav: subtle shadow once scrolled ----
+  const nav = document.querySelector('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
 </script>
 </body>
 </html>
